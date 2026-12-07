@@ -1,6 +1,10 @@
 # Compiled binaries & generated icon (distributed via GitHub Releases)
 LANsound.exe
 LANsound.ico
+linux/lansound
+linux/lansound-gui
+dist/
+*.tar.gz
 
 # Logs & temporary files
 *.log

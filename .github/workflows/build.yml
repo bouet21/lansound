@@ -1,0 +1,45 @@
+name: Build & Verify LANsound
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GTK3 dev headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libgtk-3-dev
+
+      - name: Build Linux CLI and GTK3 GUI
+        run: |
+          chmod +x linux/build.sh linux/install.sh
+          ./linux/build.sh
+
+      - name: Run Linux self-test
+        run: |
+          ./linux/lansound --selftest
+
+      - name: Package Linux release bundle
+        run: |
+          mkdir -p dist/lansound-linux-x86_64
+          cp linux/lansound linux/lansound-gui linux/lansound.svg linux/install.sh dist/lansound-linux-x86_64/
+          tar -czf dist/lansound-linux-x86_64.tar.gz -C dist lansound-linux-x86_64
+          cp linux/lansound dist/lansound-linux-x86_64-cli
+          cp linux/lansound-gui dist/lansound-gui-linux-x86_64
+          ls -lh dist/
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lansound-linux-x86_64
+          path: |
+            dist/lansound-linux-x86_64.tar.gz
+            dist/lansound-linux-x86_64-cli
+            dist/lansound-gui-linux-x86_64
