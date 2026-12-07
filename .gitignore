@@ -1,0 +1,11 @@
+# Compiled binaries & generated icon (distributed via GitHub Releases)
+LANsound.exe
+LANsound.ico
+
+# Logs & temporary files
+*.log
+*.pdb
+*.tmp
+bin/
+obj/
+.vs/
